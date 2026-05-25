@@ -1,16 +1,82 @@
-# React + Vite
+# BrainCache Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend de la aplicación BrainCache - Sistema de gestión de notas con React.
 
-Currently, two official plugins are available:
+## Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Interfaz de búsqueda de notas públicas
+- Dashboard personal para gestión de notas
+- Autenticación JWT
+- Filtrado de notas (todas, públicas, privadas)
+- Diseño responsivo y moderno
+- Creación, edición y eliminación de notas
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite 8.0.14
+- JavaScript
+- CSS
+- Fetch API
 
-## Expanding the ESLint configuration
+## Requisitos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Node.js 18+
+- npm
+
+## Instalación
+
+1. Clonar el repositorio:
+```bash
+git clone <repository-url>
+cd braincache-frontend
+```
+
+2. Configurar variables de entorno:
+```bash
+cp .env.example .env
+```
+
+3. Instalar dependencias:
+```bash
+npm install
+```
+
+4. Ejecutar la aplicación:
+```bash
+npm run dev
+```
+
+Aplicación disponible en `http://localhost:5173`
+
+## Configuración
+
+El archivo `.env` debe contener:
+```
+VITE_API_BASE_URL=http://localhost:8080/api
+```
+
+## Estructura
+
+```
+braincache-frontend/
+├── src/
+│   ├── components/      # Componentes React
+│   ├── services/        # Servicios API
+│   ├── App.jsx          # Componente principal
+│   └── App.css          # Estilos globales
+├── .env.example
+└── package.json
+```
+
+## Contribución
+
+Las contribuciones son bienvenidas. Abre un issue para discutir cambios.
+
+## Licencia
+
+MIT
+
+## Autor
+
+Javier Moreno
