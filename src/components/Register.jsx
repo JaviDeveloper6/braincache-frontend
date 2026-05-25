@@ -23,11 +23,24 @@ function Register({ onRegisterSuccess }) {
     setLoading(true);
 
     try {
-      const result = await api.register(formData.username, formData.email, formData.password);
-      if (result.id) {
+      const response = await fetch('http://localhost:8080/api/users/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          username: formData.username,
+          email: formData.email,
+          password: formData.password
+        }),
+      });
+      
+      const result = await response.json();
+      
+      if (response.ok && result.id) {
         onRegisterSuccess(result);
       } else {
-        setError(result.message || 'Error al registrar usuario');
+        setError(result.message || result || 'Error al registrar usuario');
       }
     } catch (err) {
       setError('Error de conexión con el servidor');

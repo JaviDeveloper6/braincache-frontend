@@ -17,7 +17,8 @@ function NotePageList({ username, token, onEdit, onDelete }) {
     try {
       let data;
       if (filter === 'public') {
-        data = await api.getPublicNotePages(token);
+        const allUserPages = await api.getUserNotePages(username, token);
+        data = allUserPages.filter(page => page.public);
       } else if (filter === 'private') {
         const allUserPages = await api.getUserNotePages(username, token);
         data = allUserPages.filter(page => !page.public);
